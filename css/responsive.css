@@ -1,0 +1,170 @@
+/* 
+================================================================
+DEVDASH RESPONSIVE DESIGN STYLESHEET
+================================================================
+*/
+
+/* Laptop / Large Tablet Screens (1024px) */
+@media (max-width: 1024px) {
+    .dashboard-grid {
+        gap: 16px;
+    }
+    
+    .greeting-card {
+        grid-column: span 12;
+    }
+    
+    .clock-card {
+        grid-column: span 12;
+        min-height: 120px;
+    }
+    
+    .stat-card-wrapper {
+        grid-column: span 6;
+    }
+    
+    .github-card, .weather-card, .todo-card, .pomodoro-card, .notes-card, .calendar-card, .quote-card, .quicklinks-card {
+        grid-column: span 12;
+    }
+    
+    .analytics-card {
+        grid-column: span 12;
+    }
+}
+
+/* Medium Tablet Screens (768px) */
+@media (max-width: 768px) {
+    :root {
+        --sidebar-width: 0px; /* Hide by default on mobile/tablet */
+    }
+    
+    .sidebar {
+        transform: translateX(-100%);
+        width: 260px;
+        box-shadow: 0 0 40px rgba(0, 0, 0, 0.2);
+    }
+    
+    .sidebar.mobile-open {
+        transform: translateX(0);
+    }
+    
+    .navbar {
+        left: 0;
+        padding: 0 16px;
+    }
+    
+    .main-wrapper {
+        margin-left: 0;
+        padding: 16px;
+    }
+    
+    .navbar-left {
+        gap: 10px;
+    }
+    
+    .search-container {
+        width: 180px;
+    }
+    
+    .kbd-shortcut {
+        display: none; /* Hide keyboard shortcut hints on mobile */
+    }
+    
+    .menu-toggle-btn {
+        display: flex !important; /* Show hamburger button */
+    }
+}
+
+/* Small Mobile Screens (480px) */
+@media (max-width: 480px) {
+    .search-container {
+        display: none; /* Hide search bar on super narrow mobile screens */
+    }
+    
+    .navbar-right {
+        gap: 8px;
+    }
+    
+    .stat-card-wrapper {
+        grid-column: span 12;
+    }
+    
+    .greeting-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+    
+    .greeting-text h2 {
+        font-size: 1.6rem;
+    }
+    
+    .clock-time {
+        font-size: 2.2rem;
+    }
+    
+    .github-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+    
+    .weather-main {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+    
+    .weather-details {
+        grid-template-columns: 1fr;
+    }
+    
+    .todo-filters {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    .todo-search {
+        width: 100%;
+    }
+    
+    .notes-sidebar-active {
+        flex-direction: column;
+        height: auto;
+    }
+    
+    .notes-list-col {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+        padding-bottom: 12px;
+        padding-right: 0;
+        max-height: 120px;
+    }
+    
+    .notes-editor-col {
+        width: 100%;
+        min-height: 200px;
+    }
+    
+    .quicklinks-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Base Hidden Menu Toggle Button (For Navbar on Desktop) */
+.menu-toggle-btn {
+    display: none;
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+.menu-toggle-btn:hover {
+    background: var(--border-color);
+}
