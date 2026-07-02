@@ -8,7 +8,8 @@ DEVDASH APPLICATION CORE ENTRY POINT
 window.state = {
     username: localStorage.getItem('devdash-username') || 'Developer',
     theme: localStorage.getItem('devdash-theme') || 'light',
-    accentColor: localStorage.getItem('devdash-accent') || '#6366f1'
+    accentColor: localStorage.getItem('devdash-accent') || '#6366f1',
+    isLoggedIn: localStorage.getItem('devdash-logged-in') === 'true'
 };
 
 // Toast Notifications System
@@ -42,34 +43,117 @@ document.addEventListener('DOMContentLoaded', () => {
     // 1. Theme Configuration
     setupTheme();
 
-    // 2. Accent Color Swatches
-    setupAccentColors();
-
-    // 3. Modals & Sidebars
-    setupLayoutInteractions();
-
-    // 4. Live Clock & Date Greetings
-    setupClockAndGreeting();
-
-    // 5. Initialize Sub-modules
-    window.initGithub();
-    window.initWeather();
-    window.initTodo();
-    window.initNotes();
-    window.initPomodoro();
-    window.initCalendar();
-    window.initChart();
-    window.initQuote();
-
-    // 6. Keyboard Shortcuts & Searching
-    setupShortcutsAndSearch();
-
-    // 7. Counter Animations with GSAP
-    animateCounters();
-
-    // 8. Global Entry Animations
-    animatePageLoad();
+    // 2. Setup Login Portal
+    setupLoginPortal();
 });
+
+// Setup Login / Logout Portal Logic
+function setupLoginPortal() {
+    const loginOverlay = document.getElementById('login-overlay');
+    const loginCard = loginOverlay.querySelector('.login-card');
+    const submitBtn = document.getElementById('login-submit-btn');
+    const usernameInput = document.getElementById('login-username-input');
+    const passwordInput = document.getElementById('login-password-input');
+    const logoutBtn = document.getElementById('logout-btn');
+
+    const initializeDashboard = () => {
+        // Apply display name
+        document.getElementById('user-display-name').textContent = state.username;
+
+        // 2. Accent Color Swatches
+        setupAccentColors();
+
+        // 3. Modals & Sidebars
+        setupLayoutInteractions();
+
+        // 4. Live Clock & Date Greetings
+        setupClockAndGreeting();
+
+        // 5. Initialize Sub-modules
+        window.initGithub();
+        window.initWeather();
+        window.initTodo();
+        window.initNotes();
+        window.initPomodoro();
+        window.initCalendar();
+        window.initChart();
+        window.initQuote();
+
+        // 6. Keyboard Shortcuts & Searching
+        setupShortcutsAndSearch();
+
+        // 7. Counter Animations with GSAP
+        animateCounters();
+
+        // 8. Global Entry Animations
+        animatePageLoad();
+    };
+
+    if (state.isLoggedIn) {
+        loginOverlay.classList.add('hidden');
+        initializeDashboard();
+    } else {
+        // Animate login card entrance
+        gsap.from(loginCard, {
+            y: 40,
+            opacity: 0,
+            duration: 0.8,
+            ease: 'power3.out'
+        });
+    }
+
+    // Submit handler
+    const handleLogin = () => {
+        const username = usernameInput.value.trim();
+        const passcode = passwordInput.value;
+
+        if (!username) {
+            showToast('Username cannot be empty', 'error');
+            return;
+        }
+
+        if (passcode === 'admin') {
+            state.isLoggedIn = true;
+            state.username = username;
+            localStorage.setItem('devdash-logged-in', 'true');
+            localStorage.setItem('devdash-username', username);
+
+            showToast(`Welcome back, ${username}!`, 'success');
+            
+            // Hide login overlay
+            gsap.to(loginOverlay, {
+                opacity: 0,
+                scale: 0.95,
+                duration: 0.5,
+                ease: 'power3.inOut',
+                onComplete: () => {
+                    loginOverlay.classList.add('hidden');
+                    initializeDashboard();
+                }
+            });
+        } else {
+            showToast('Invalid passcode', 'error');
+            // Shake card
+            loginCard.classList.add('shake');
+            setTimeout(() => loginCard.classList.remove('shake'), 400);
+        }
+    };
+
+    submitBtn.addEventListener('click', handleLogin);
+    passwordInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') handleLogin();
+    });
+
+    // Logout Action
+    if (logoutBtn) {
+        logoutBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            localStorage.removeItem('devdash-logged-in');
+            showToast('Logged out successfully', 'info');
+            setTimeout(() => window.location.reload(), 800);
+        });
+    }
+}
 
 // Setup Light/Dark Mode Toggle
 function setupTheme() {
